@@ -1,6 +1,6 @@
 id = "teal"
 name = "Teal"
-description = "Teal language support: tree-sitter highlighting and teal-language-server."
+description = "Teal language support: tree-sitter highlighting and the teal-lsp language server."
 version = "0.1.0"
 schema_version = 1
 
@@ -8,6 +8,6 @@ schema_version = 1
 repository = "https://github.com/euclidianAce/tree-sitter-teal"
 rev = "ac6b42ffb23d5d52b582c02508dd3524ac0ba3df"
 
-[language_servers.teal-language-server]
-name = "Teal Language Server"
+[language_servers.teal-lsp]
+name = "teal-lsp"
 languages = ["Teal"]
