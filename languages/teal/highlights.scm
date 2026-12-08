@@ -98,7 +98,6 @@
 
 (macroexp_declaration "macroexp" @keyword)
 (metamethod "metamethod" @keyword)
-(userdata) @keyword
 (record_body "is" @keyword)
 (interface_body "is" @keyword)
 
@@ -106,10 +105,18 @@
 (metamethod name: (identifier) @function)
 (enum_body (string) @variant)
 
-(simple_type) @type
+(simple_type name: (identifier) @type)
 (type_index) @type
 (type_union "|" @operator)
-(function_type "function" @type)
+
+; Core types get their own capture so themes can tell them apart from
+; user-defined ones (falls back to @type in themes that don't style it).
+(simple_type
+	name: (identifier) @type.builtin
+	(#any-of? @type.builtin
+		"any" "boolean" "integer" "number" "string" "thread" "nil"))
+(userdata) @type.builtin
+(function_type "function" @type.builtin)
 
 ;; Variables
 (var_declaration
