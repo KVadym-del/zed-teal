@@ -46,7 +46,10 @@
 (bin_op (op) @operator)
 (unary_op (op) @operator)
 "=" @operator
-"as" @keyword.operator
+"as" @keyword
+
+((op) @keyword
+	(#any-of? @keyword "and" "or" "not" "is"))
 
 ;; Functions
 (function_statement "function" @keyword)
@@ -100,6 +103,8 @@
 (metamethod "metamethod" @keyword)
 (record_body "is" @keyword)
 (interface_body "is" @keyword)
+(record_body "where" @keyword)
+(interface_body "where" @keyword)
 
 (field key: (identifier) @property)
 (metamethod name: (identifier) @function)
@@ -109,8 +114,6 @@
 (type_index) @type
 (type_union "|" @operator)
 
-; Core types get their own capture so themes can tell them apart from
-; user-defined ones (falls back to @type in themes that don't style it).
 (simple_type
 	name: (identifier) @type.builtin
 	(#any-of? @type.builtin
